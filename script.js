@@ -55,4 +55,54 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowRight') show(idx + 1);
     });
   }
+
+  // Homepage bread slideshow
+  const slideEls = Array.from(document.querySelectorAll('.hero-slides .slide'));
+  if (slideEls.length) {
+    const dotsWrap = document.querySelector('.slide-dots');
+    const titleEl = document.getElementById('slideTitle');
+    const subEl = document.getElementById('slideSub');
+    const pauseBtn = document.getElementById('slidePause');
+    const hero = document.querySelector('.hero-slides');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0, timer = null, playing = !reduced;
+    const dots = slideEls.map((s, i) => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Show slide ' + (i + 1) + ': ' + s.dataset.title);
+      d.addEventListener('click', () => { go(i); restart(); });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+    function go(i) {
+      cur = (i + slideEls.length) % slideEls.length;
+      slideEls.forEach((s, k) => s.classList.toggle('is-active', k === cur));
+      dots.forEach((d, k) => d.classList.toggle('is-active', k === cur));
+      titleEl.textContent = slideEls[cur].dataset.title;
+      subEl.textContent = slideEls[cur].dataset.sub;
+    }
+    function start() { stop(); if (playing) timer = setInterval(() => go(cur + 1), 5500); }
+    function stop() { clearInterval(timer); timer = null; }
+    function restart() { start(); }
+    document.getElementById('slidePrev').addEventListener('click', () => { go(cur - 1); restart(); });
+    document.getElementById('slideNext').addEventListener('click', () => { go(cur + 1); restart(); });
+    pauseBtn.addEventListener('click', () => {
+      playing = !playing;
+      pauseBtn.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+      pauseBtn.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+      playing ? start() : stop();
+    });
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', () => { if (playing) start(); });
+    let sx = null;
+    hero.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+      sx = null;
+    }, { passive: true });
+    go(0);
+    if (reduced) pauseBtn.innerHTML = '&#9654;';
+    start();
+  }
 });

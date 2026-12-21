@@ -709,3 +709,80 @@ footer.site-footer { background: var(--maroon); border-top: 5px solid var(--red)
 /* interior page hero: let the roofline sit flush against the hero's bottom edge */
 .page-hero { padding-bottom: 0; }
 .page-hero .wrap { padding-bottom: 36px; }
+
+
+/* =========================================================
+   Homepage bread slideshow hero
+   ========================================================= */
+.hero.hero-slides {
+  position: relative; padding: 0; overflow: hidden;
+  min-height: clamp(520px, 82vh, 760px);
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--maroon); color: var(--white);
+}
+.slides, .slide, .slide img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slide { margin: 0; opacity: 0; transition: opacity 1.2s ease; }
+.slide img { object-fit: cover; transform: scale(1.02); transition: transform 7s ease-out; }
+.slide.is-active { opacity: 1; z-index: 1; }
+.slide.is-active img { transform: scale(1.1); }
+.hero-shade {
+  position: absolute; inset: 0; z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(60,24,22,0.82) 0%, rgba(60,24,22,0.55) 42%, rgba(60,24,22,0.08) 75%),
+    linear-gradient(0deg, rgba(60,24,22,0.7) 0%, rgba(60,24,22,0) 28%);
+}
+.hero-copy { position: relative; z-index: 3; padding-top: 72px; padding-bottom: 140px; }
+.hero-copy > * { max-width: 600px; }
+.hero-slides .eyebrow { background: rgba(255,248,245,0.16); color: var(--white); backdrop-filter: blur(4px); }
+.hero-slides .eyebrow .dot { background: var(--rose); }
+.hero-slides h1 { color: var(--white); text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
+.hero-slides h1 em { color: var(--rose-pale); }
+.hero-slides p.lede { color: rgba(255,255,255,0.92); text-shadow: 0 1px 10px rgba(0,0,0,0.35); }
+.btn-light { background: rgba(255,255,255,0.14); color: var(--white); border: 2px solid rgba(255,255,255,0.85); backdrop-filter: blur(4px); }
+.btn-light:hover { background: var(--white); color: var(--red-deep); }
+
+.hero-controls {
+  position: absolute; left: 0; right: 0; bottom: 56px; z-index: 3;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+  margin: 0 auto;
+}
+.slide-caption { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+.slide-caption small { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose-pale); font-weight: 700; }
+.slide-caption b { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 1.7rem; line-height: 1.1; }
+.slide-caption span { font-size: 0.92rem; color: rgba(255,255,255,0.88); }
+.slide-ui { display: flex; align-items: center; gap: 10px; }
+.slide-btn {
+  width: 40px; height: 40px; border-radius: 8px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,0.18); color: var(--white); font-size: 1.5rem; line-height: 1;
+  backdrop-filter: blur(4px); transition: background .2s;
+}
+.slide-btn:hover { background: rgba(255,255,255,0.34); }
+.slide-btn:focus-visible, .slide-dots button:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.slide-pause { font-size: 0.7rem; letter-spacing: -1px; }
+.slide-dots { display: flex; gap: 8px; padding: 0 4px; }
+.slide-dots button {
+  width: 10px; height: 10px; padding: 0; border-radius: 3px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,0.5); transition: width .3s, background .3s;
+}
+.slide-dots button.is-active { width: 28px; background: var(--white); }
+
+.hero.hero-slides .swirl-divider { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 4; height: 34px; }
+
+@media (max-width: 780px) {
+  .hero.hero-slides { min-height: 640px; justify-content: flex-start; }
+  .hero-shade { background: linear-gradient(180deg, rgba(60,24,22,0.55) 0%, rgba(60,24,22,0.7) 55%, rgba(60,24,22,0.8) 100%); }
+  .hero-copy { padding-top: 48px; padding-bottom: 170px; }
+  .hero-controls { bottom: 52px; }
+  .slide-caption b { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; }
+  .slide img, .slide.is-active img { transform: none; transition: none; }
+}
+
+/* slideshow layout fixes */
+.hero-copy { width: 100%; }
+@media (max-width: 780px) {
+  .hero.hero-slides { min-height: 720px; }
+  .hero-copy { padding-bottom: 210px; }
+}

@@ -28,20 +28,47 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-inner">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>530 Newark Ave, Jersey City</span>
-      <h1>Fresh-baked Filipino traditions, <em>made daily</em>.</h1>
-      <p class="lede">From ensaymada and pandesal to ube cakes and Filipino wedding cakes — Philippine Bread House has been baking the flavors of home for the Jersey City community.</p>
-      <div class="btn-row">
-        <a href="menu.html" class="btn btn-primary">See the Menu</a>
-        <a href="about.html" class="btn btn-ghost">Our Story</a>
-      </div>
+<section class="hero hero-slides" aria-roledescription="carousel" aria-label="Featured breads and pastries">
+  <div class="slides">
+    <figure class="slide is-active" data-title="Pandesal" data-sub="Soft, golden, fresh every morning">
+      <img src="img/hero/breadrolls.jpg" alt="Pandesal: Soft, golden, fresh every morning" style="object-position: center 55%;" fetchpriority="high">
+    </figure>
+    <figure class="slide" data-title="Ube Bread" data-sub="Purple yam, baked to golden perfection">
+      <img src="img/hero/purpleyam.jpg" alt="Ube Bread: Purple yam, baked to golden perfection" style="object-position: center 50%;" loading="lazy">
+    </figure>
+    <figure class="slide" data-title="Sans Rival" data-sub="Crispy cashew meringue and buttercream">
+      <img src="img/hero/cashew.jpg" alt="Sans Rival: Crispy cashew meringue and buttercream" style="object-position: center 50%;" loading="lazy">
+    </figure>
+    <figure class="slide" data-title="Sapin-Sapin" data-sub="Layered ube and coconut rice cake">
+      <img src="img/hero/ricecake.jpg" alt="Sapin-Sapin: Layered ube and coconut rice cake" style="object-position: center 50%;" loading="lazy">
+    </figure>
+    <figure class="slide" data-title="Fresh From The Oven" data-sub="Baked in small batches, every day">
+      <img src="img/hero/baboy.jpg" alt="Fresh From The Oven: Baked in small batches, every day" style="object-position: center 50%;" loading="lazy">
+    </figure>
+    <figure class="slide" data-title="Bitso-Bitso" data-sub="Fluffy sugar-crusted Filipino bread">
+      <img src="img/hero/sugarbread.jpg" alt="Bitso-Bitso: Fluffy sugar-crusted Filipino bread" style="object-position: center 50%;" loading="lazy">
+    </figure>
+    <figure class="slide" data-title="Puto Kutsinta" data-sub="Sweet, chewy steamed rice cakes">
+      <img src="img/hero/steamedrice.jpg" alt="Puto Kutsinta: Sweet, chewy steamed rice cakes" style="object-position: center 50%;" loading="lazy">
+    </figure>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-copy">
+    <span class="eyebrow"><span class="dot"></span>530 Newark Ave, Jersey City</span>
+    <h1>Fresh-baked Filipino traditions, <em>made daily</em>.</h1>
+    <p class="lede">From ensaymada and pandesal to ube cakes and Filipino wedding cakes. Philippine Bread House has been baking the flavors of home for the Jersey City community.</p>
+    <div class="btn-row">
+      <a href="menu.html" class="btn btn-primary">See the Menu</a>
+      <a href="about.html" class="btn btn-light">Our Story</a>
     </div>
-    <div class="hero-visual">
-      <img src="img/logo-hero.png" alt="Philippine Bread House logo" width="900" height="569">
-      <span class="hero-tag">Baked Fresh Every Day</span>
+  </div>
+  <div class="wrap hero-controls">
+    <div class="slide-caption" aria-live="polite"><small>Now showing</small><b id="slideTitle"></b><span id="slideSub"></span></div>
+    <div class="slide-ui">
+      <button class="slide-btn" id="slidePrev" aria-label="Previous slide">&#8249;</button>
+      <div class="slide-dots" role="tablist" aria-label="Choose slide"></div>
+      <button class="slide-btn" id="slideNext" aria-label="Next slide">&#8250;</button>
+      <button class="slide-btn slide-pause" id="slidePause" aria-label="Pause slideshow">&#10074;&#10074;</button>
     </div>
   </div>
   <div class="swirl-divider">
