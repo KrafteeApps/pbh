@@ -785,3 +785,13 @@ footer.site-footer { background: var(--maroon); border-top: 5px solid var(--red)
   .hero.hero-slides { min-height: 720px; }
   .hero-copy { padding-bottom: 210px; }
 }
+
+/* keep the caption to a single line so the slideshow controls never jump between slides */
+.slide-caption { flex: 1 1 260px; max-width: 100%; }
+.slide-caption b, .slide-caption span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+@media (max-width: 780px) {
+  .hero-controls { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .slide-caption { flex: none; width: 100%; }
+  .slide-caption b { font-size: 1.3rem; }
+  .slide-caption span { font-size: 0.85rem; }
+}
