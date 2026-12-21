@@ -3,9 +3,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
   if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      nav.classList.toggle('nav-open');
-    });
+    toggle.setAttribute('aria-expanded', 'false');
+    const setNav = (open) => {
+      nav.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.innerHTML = open ? '&#10005;' : '&#9776;';
+    };
+    toggle.addEventListener('click', (e) => { e.stopPropagation(); setNav(!nav.classList.contains('nav-open')); });
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setNav(false)));
+    document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setNav(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 780) setNav(false); });
   }
 
   // FAQ accordion

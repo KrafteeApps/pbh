@@ -795,3 +795,21 @@ footer.site-footer { background: var(--maroon); border-top: 5px solid var(--red)
   .slide-caption b { font-size: 1.3rem; }
   .slide-caption span { font-size: 0.85rem; }
 }
+
+/* mobile menu dropdown (the hamburger) */
+@media (max-width: 780px) {
+  .menu-toggle { padding: 4px 8px; line-height: 1; color: var(--red-deep); }
+  nav.main-nav.nav-open {
+    display: flex; flex-direction: column; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
+    background: var(--cream);
+    border-bottom: 4px solid var(--red);
+    box-shadow: 0 18px 30px rgba(74,36,35,0.18);
+    padding: 8px 24px 16px;
+    font-size: 1.05rem;
+  }
+  nav.main-nav.nav-open a { padding: 14px 4px; border-bottom: 1px solid rgba(74,36,35,0.08); }
+  nav.main-nav.nav-open a:last-child { border-bottom: 0; }
+  nav.main-nav.nav-open a.active::after { display: none; }
+  nav.main-nav.nav-open a.active { color: var(--red); }
+}
