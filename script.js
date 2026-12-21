@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pauseBtn = document.getElementById('slidePause');
     const hero = document.querySelector('.hero-slides');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur = 0, timer = null, playing = !reduced;
+    let cur = 0, timer = null, playing = true;
     const dots = slideEls.map((s, i) => {
       const d = document.createElement('button');
       d.type = 'button'; d.setAttribute('aria-label', 'Show slide ' + (i + 1) + ': ' + s.dataset.title);
@@ -102,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
       sx = null;
     }, { passive: true });
     go(0);
-    if (reduced) pauseBtn.innerHTML = '&#9654;';
     start();
   }
 });

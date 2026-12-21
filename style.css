@@ -776,7 +776,6 @@ footer.site-footer { background: var(--maroon); border-top: 5px solid var(--red)
   .slide-caption b { font-size: 1.35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .slide { transition: none; }
   .slide img, .slide.is-active img { transform: none; transition: none; }
 }
 
