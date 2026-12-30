@@ -774,3 +774,10 @@ footer.site-footer { background: var(--maroon); border-top: 5px solid var(--red)
 @media (prefers-reduced-motion: reduce) {
   .slide img, .slide.is-active img { transform: none; transition: none; }
 }
+
+/* larger header logo + wordmark */
+.logo { font-size: 1.65rem; gap: 14px; }
+.logo img { height: 68px; }
+.header-inner { padding: 8px 24px; }
+@media (max-width: 1000px) { .logo { font-size: 1.3rem; gap: 10px; } .logo img { height: 58px; } nav.main-nav { gap: 20px; } }
+@media (max-width: 780px) { .logo img { height: 56px; } .logo { font-size: 1.25rem; } }
