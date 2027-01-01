@@ -711,91 +711,6 @@ footer.site-footer { background: var(--maroon); border-top: 5px solid var(--red)
 .page-hero .wrap { padding-bottom: 36px; }
 
 
-/* =========================================================
-   Homepage bread slideshow hero
-   ========================================================= */
-.hero.hero-slides {
-  position: relative; padding: 0; overflow: hidden;
-  min-height: clamp(520px, 82vh, 760px);
-  display: flex; flex-direction: column; justify-content: center;
-  background: var(--maroon); color: var(--white);
-}
-.slides, .slide, .slide img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.slide { margin: 0; opacity: 0; transition: opacity 1.2s ease; }
-.slide img { object-fit: cover; transform: scale(1.02); transition: transform 7s ease-out; }
-.slide.is-active { opacity: 1; z-index: 1; }
-.slide.is-active img { transform: scale(1.1); }
-.hero-shade {
-  position: absolute; inset: 0; z-index: 2;
-  background:
-    linear-gradient(90deg, rgba(60,24,22,0.82) 0%, rgba(60,24,22,0.55) 42%, rgba(60,24,22,0.08) 75%),
-    linear-gradient(0deg, rgba(60,24,22,0.7) 0%, rgba(60,24,22,0) 28%);
-}
-.hero-copy { position: relative; z-index: 3; padding-top: 72px; padding-bottom: 140px; }
-.hero-copy > * { max-width: 600px; }
-.hero-slides .eyebrow { background: rgba(255,248,245,0.16); color: var(--white); backdrop-filter: blur(4px); }
-.hero-slides .eyebrow .dot { background: var(--rose); }
-.hero-slides h1 { color: var(--white); text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
-.hero-slides h1 em { color: var(--rose-pale); }
-.hero-slides p.lede { color: rgba(255,255,255,0.92); text-shadow: 0 1px 10px rgba(0,0,0,0.35); }
-.btn-light { background: rgba(255,255,255,0.14); color: var(--white); border: 2px solid rgba(255,255,255,0.85); backdrop-filter: blur(4px); }
-.btn-light:hover { background: var(--white); color: var(--red-deep); }
-
-.hero-controls {
-  position: absolute; left: 0; right: 0; bottom: 56px; z-index: 3;
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
-  margin: 0 auto;
-}
-.slide-caption { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
-.slide-caption small { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose-pale); font-weight: 700; }
-.slide-caption b { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 1.7rem; line-height: 1.1; }
-.slide-caption span { font-size: 0.92rem; color: rgba(255,255,255,0.88); }
-.slide-ui { display: flex; align-items: center; gap: 10px; }
-.slide-btn {
-  width: 40px; height: 40px; border-radius: 8px; border: 0; cursor: pointer;
-  background: rgba(255,255,255,0.18); color: var(--white); font-size: 1.5rem; line-height: 1;
-  backdrop-filter: blur(4px); transition: background .2s;
-}
-.slide-btn:hover { background: rgba(255,255,255,0.34); }
-.slide-btn:focus-visible, .slide-dots button:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
-.slide-pause { font-size: 0.7rem; letter-spacing: -1px; }
-.slide-dots { display: flex; gap: 8px; padding: 0 4px; }
-.slide-dots button {
-  width: 10px; height: 10px; padding: 0; border-radius: 3px; border: 0; cursor: pointer;
-  background: rgba(255,255,255,0.5); transition: width .3s, background .3s;
-}
-.slide-dots button.is-active { width: 28px; background: var(--white); }
-
-.hero.hero-slides .swirl-divider { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 4; height: 34px; }
-
-@media (max-width: 780px) {
-  .hero.hero-slides { min-height: 640px; justify-content: flex-start; }
-  .hero-shade { background: linear-gradient(180deg, rgba(60,24,22,0.55) 0%, rgba(60,24,22,0.7) 55%, rgba(60,24,22,0.8) 100%); }
-  .hero-copy { padding-top: 48px; padding-bottom: 170px; }
-  .hero-controls { bottom: 52px; }
-  .slide-caption b { font-size: 1.35rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .slide img, .slide.is-active img { transform: none; transition: none; }
-}
-
-/* slideshow layout fixes */
-.hero-copy { width: 100%; }
-@media (max-width: 780px) {
-  .hero.hero-slides { min-height: 720px; }
-  .hero-copy { padding-bottom: 210px; }
-}
-
-/* keep the caption to a single line so the slideshow controls never jump between slides */
-.slide-caption { flex: 1 1 260px; max-width: 100%; }
-.slide-caption b, .slide-caption span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-@media (max-width: 780px) {
-  .hero-controls { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .slide-caption { flex: none; width: 100%; }
-  .slide-caption b { font-size: 1.3rem; }
-  .slide-caption span { font-size: 0.85rem; }
-}
-
 /* mobile menu dropdown (the hamburger) */
 @media (max-width: 780px) {
   .menu-toggle { padding: 4px 8px; line-height: 1; color: var(--red-deep); }
@@ -813,3 +728,56 @@ footer.site-footer { background: var(--maroon); border-top: 5px solid var(--red)
   nav.main-nav.nav-open a.active::after { display: none; }
   nav.main-nav.nav-open a.active { color: var(--red); }
 }
+
+
+/* =========================================================
+   Homepage bread slideshow (compact card beside the headline)
+   ========================================================= */
+.hero-inner { align-items: center; }
+.slideshow {
+  position: relative; overflow: hidden;
+  aspect-ratio: 5 / 4; max-height: 440px; width: 100%;
+  background: var(--maroon);
+  clip-path: polygon(50% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+  filter: drop-shadow(0 16px 28px rgba(74,36,35,0.25));
+}
+.slides, .slide, .slide img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slide { margin: 0; opacity: 0; transition: opacity 1s ease; }
+.slide img { object-fit: cover; transform: scale(1.02); transition: transform 7s ease-out; }
+.slide.is-active { opacity: 1; z-index: 1; }
+.slide.is-active img { transform: scale(1.07); }
+.slide-shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(60,24,22,0.82) 0%, rgba(60,24,22,0) 42%); pointer-events: none; }
+.hero-controls {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  display: flex; flex-direction: column; gap: 10px; padding: 0 18px 16px; color: var(--white);
+}
+.slide-caption { display: flex; flex-direction: column; gap: 1px; min-width: 0; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+.slide-caption small { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose-pale); font-weight: 700; }
+.slide-caption b { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 1.3rem; line-height: 1.1; }
+.slide-caption span { font-size: 0.85rem; color: rgba(255,255,255,0.9); }
+.slide-caption b, .slide-caption span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide-ui { display: flex; align-items: center; gap: 8px; }
+.slide-btn {
+  width: 34px; height: 34px; border-radius: 8px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,0.2); color: var(--white); font-size: 1.3rem; line-height: 1;
+  backdrop-filter: blur(4px); transition: background .2s;
+}
+.slide-btn:hover { background: rgba(255,255,255,0.36); }
+.slide-btn:focus-visible, .slide-dots button:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.slide-pause { font-size: 0.6rem; letter-spacing: -1px; }
+.slide-dots { display: flex; gap: 7px; padding: 0 4px; flex: 1; justify-content: center; }
+.slide-dots button { width: 9px; height: 9px; padding: 0; border-radius: 3px; border: 0; cursor: pointer; background: rgba(255,255,255,0.5); transition: width .3s, background .3s; }
+.slide-dots button.is-active { width: 24px; background: var(--white); }
+@media (max-width: 860px) {
+  .slideshow { max-width: 440px; max-height: 360px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide img, .slide.is-active img { transform: none; transition: none; }
+}
+
+/* larger header logo + wordmark */
+.logo { font-size: 1.65rem; gap: 14px; }
+.logo img { height: 68px; }
+.header-inner { padding: 8px 24px; }
+@media (max-width: 1000px) { .logo { font-size: 1.3rem; gap: 10px; } .logo img { height: 58px; } nav.main-nav { gap: 20px; } }
+@media (max-width: 780px) { .logo img { height: 56px; } .logo { font-size: 1.25rem; } }
